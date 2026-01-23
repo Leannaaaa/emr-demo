@@ -20,18 +20,15 @@ jobs:
     - name: Create EMR cluster and run job
       run: |
         CLUSTER_ID=$(aws emr create-cluster \
-          --name "emr-demo-${{ github.run_id }}" \
-          --release-label emr-6.15.0 \
-          --applications Name=Spark \
-          --ec2-attributes SubnetId=subnet-024b1ebfff57f3c8c \
-          --instance-type m5.xlarge \
-          --instance-count 2 \
-          --use-default-roles \
-          --log-uri s3://your-emr-jobs-bucket/emr-logs/ \
-          --auto-terminate \
-          --steps Type=Spark,Name=Demo,ActionOnFailure=CONTINUE,\
-Args=[--deploy-mode,cluster,s3a://your-emr-jobs-bucket/emr-demo/spark_jobs/job.py] \
-          --query 'ClusterId' \
-          --output text)
-
-        echo "Cluster created: $CLUSTER_ID"
+        --name "emr-demo-${{ github.run_id }}" \
+        --release-label emr-6.15.0 \
+        --applications Name=Spark \
+        --ec2-attributes SubnetId=subnet-024b1ebfff57f3c8c \
+        --instance-type m5.xlarge \
+        --instance-count 2 \
+        --use-default-roles \
+        --log-uri s3://your-emr-jobs-bucket/emr-logs/ \
+        --auto-terminate \
+        --steps Type=Spark,Name=Demo,ActionOnFailure=CONTINUE,Args=[--deploy-mode,cluster,s3a://your-emr-jobs-bucket/emr-demo/spark_jobs/job.py] \
+        --query 'ClusterId' \
+        --output text
