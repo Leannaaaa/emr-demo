@@ -23,7 +23,7 @@ jobs:
           --name "emr-demo-${{ github.run_id }}" \
           --release-label emr-6.15.0 \
           --applications Name=Spark \
-          --ec2-attributes SubnetId=subnet-xxxxx \
+          --ec2-attributes SubnetId=subnet-024b1ebfff57f3c8c \
           --instance-type m5.xlarge \
           --instance-count 2 \
           --use-default-roles \
