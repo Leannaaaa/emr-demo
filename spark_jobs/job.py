@@ -8,6 +8,10 @@ df = spark.createDataFrame(
     ["id", "name"]
 )
 
+df.write.mode("overwrite").csv(
+    "s3://your-emr-jobs-bucket/output/demo_result/"
+)
+
 df.show()
 
 spark.stop()
